@@ -20,7 +20,7 @@ Torgersen et al. trained ResNet50, EfficientNet-B3 and ConvNeXt-Tiny to score th
   aggregating window-level P(PAI >= 3) into one image score;
 - evaluates on independent data: patient-clustered bootstrap CIs, calibration, threshold transfer,
   patient-grouped cross-validated recalibration and frozen-feature linear probes;
-- runs on a laptop CPU (about 3 s per radiograph for the three-model ensemble).
+- runs on a laptop CPU (about 3 s per radiograph for the three-model ensemble with 15 windows, 2 cores).
 
 `paiscan` is an independent implementation (no code copied from PAI-meets-AI) and is not affiliated with or
 endorsed by the original authors.
@@ -63,22 +63,32 @@ max aggregation, threshold 0.5.
 
 ### Main findings
 
-- **Window scanning helps.** The ensemble separated lesion from healthy radiographs with AUROC 0.725
-  (95 % CI 0.697 to 0.751), 0.102 (0.059 to 0.144) above feeding the whole radiograph (0.623).
-- **Scores are miscalibrated on this data.** Mean predicted P(PAI >= 3) was 0.667 against a lesion prevalence of
-  0.537; at the paper's dichotomy (PAI >= 3, probability 0.5) sensitivity was 0.866 and specificity only 0.387
-  (paper, own test clips: sensitivity 83 %, specificity 90 %). Cross-validated Platt scaling brought the ECE from
-  0.134 to 0.040 without changing discrimination (0.724).
-- **The ensemble did not beat its best member here.** ResNet50 alone reached 0.752 (ensemble minus ResNet50
-  -0.027, -0.051 to -0.004); ConvNeXt-Tiny transferred worst (0.638). On the authors' own test set the ensemble had
-  the highest QWK (0.79) with overlapping CIs.
-- **The frozen features separate this dataset well, but mostly not because of PAI training.** A cross-validated
-  linear probe on mean window features reached AUROC 0.956; on whole-image ResNet50 features, PAI-fine-tuned weights
-  gave 0.920 and ImageNet-only weights 0.896 (difference +0.024, 0.004 to 0.044; post-hoc control). Intensity
-  statistics alone gave 0.620.
-- **Pixel size matters.** Larger windows (0.040 mm/pixel, 8 windows) gave 0.751 vs 0.708 on the same 300 patients
-  and better specificity (0.617); smaller windows (0.070 mm, 40 windows) pushed specificity to 0.081. The training
-  normalisation and the model-card ImageNet statistics gave similar results.
+- **Window scanning beats naive resizing.** The pre-specified ensemble separated lesion from healthy radiographs
+  with AUROC 0.725 (95 % CI 0.697 to 0.751), 0.102 (0.059 to 0.144) above resizing the whole radiograph (0.623),
+  which the model card already warns against.
+- **The max-aggregated image score is miscalibrated, and the window count drives it.** With 15 windows the mean
+  predicted P(PAI >= 3) was 0.667 against a lesion prevalence of 0.537 (specificity 0.387 at 0.5). Taking the
+  maximum over more windows raises scores: mean P was 0.544 with 8 windows (0.040 mm/pixel, all 1,295 patients;
+  ECE 0.031, specificity 0.662) and 0.825 with 40 windows (0.070 mm, 150 patients; specificity 0.081). The
+  paper's own figures (sensitivity 83 %, specificity 90 %) are for single apex-centred clips, a different task.
+  Cross-validated Platt scaling brought the ECE of the primary score from 0.134 to 0.040 (a monotone map, so AUROC
+  cannot change; 0.724 vs 0.725 is a fold artefact). Calibration-in-the-large also depends on this dataset's
+  curated prevalence.
+- **The ensemble did not outperform ResNet50 here.** ResNet50 alone reached 0.752 (ensemble minus ResNet50
+  -0.027, -0.051 to -0.004; post hoc, best model chosen on the same data); EfficientNet-B3 0.696, ConvNeXt-Tiny
+  0.638. On the authors' own test set the ensemble had the highest QWK (0.79), with overlapping CIs.
+- **Frozen features separate this dataset well, much of it without PAI training.** A cross-validated linear probe
+  reached AUROC 0.920 on whole-image features (3 models) and 0.956 on mean window features. In a post-hoc control on
+  whole-image ResNet50 features, the released PAI weights gave 0.920 and ImageNet-only weights 0.896 (difference
+  +0.024, 0.004 to 0.044); intensity statistics alone gave 0.620. The control was not repeated on window features.
+  Image size did not track the label (692-pixel-wide images: 49 healthy, 65 lesion). Other dataset cues (root
+  fillings, restorations, acquisition differences, label noise from image-level expert reading) cannot be excluded.
+  Models trained on this dataset by its authors reported AUC up to 0.99 ([Can & Aydin 2025](https://doi.org/10.3390/diagnostics15161997)).
+- **Larger windows look slightly better but not significantly.** At 0.040 mm/pixel (8 windows) AUROC was 0.743 vs
+  0.725 (+0.018, -0.016 to 0.053, all 1,295 patients). Model-card ImageNet normalisation gave +0.016 (-0.005 to
+  0.038, 150 patients).
+- **paiscan's preprocessing matches the authors' torchvision pipeline closely** (60 images: image-score correlation
+  0.998, mean absolute difference 0.010).
 
 ![ROC and calibration](docs/figures/roc_calibration.png)
 
@@ -90,9 +100,9 @@ max aggregation, threshold 0.5.
 | Whole image resized, ensemble | 0.623 (0.593 to 0.655) | 0.295 | 0.214 | 1.20 / 0.26 | 0.330 | 0.319 | 0.863 |
 | Window scan + Platt recalibration | 0.724 (0.696 to 0.749) | 0.212 | 0.040 | 0.00 / 0.99 | 0.536 | 0.646 | 0.705 |
 | Window scan + isotonic recalibration | 0.716 (0.687 to 0.743) | 0.211 | 0.030 | 0.00 / 0.54 | 0.536 | 0.712 | 0.643 |
-| Linear probe, whole-image features | 0.920 (0.906 to 0.934) | 0.112 | 0.026 | 0.01 / 0.80 | 0.536 | 0.845 | 0.842 |
-| Linear probe, top-window features | 0.867 (0.847 to 0.886) | 0.151 | 0.066 | 0.02 / 0.65 | 0.535 | 0.790 | 0.790 |
-| Linear probe, mean window features | 0.956 (0.945 to 0.966) | 0.081 | 0.025 | 0.07 / 0.85 | 0.532 | 0.891 | 0.890 |
+| Linear probe, whole-image features (3 models concatenated) | 0.920 (0.906 to 0.934) | 0.112 | 0.026 | 0.01 / 0.80 | 0.536 | 0.845 | 0.842 |
+| Linear probe, top-window features (3 models) | 0.867 (0.847 to 0.886) | 0.151 | 0.066 | 0.02 / 0.65 | 0.535 | 0.790 | 0.790 |
+| Linear probe, mean window features (3 models) | 0.956 (0.945 to 0.966) | 0.081 | 0.025 | 0.07 / 0.85 | 0.532 | 0.891 | 0.890 |
 
 Paired differences (patient bootstrap, 2,000 resamples): scan minus whole image +0.102 (0.059 to 0.144); ensemble minus resnet50 -0.027 (-0.051 to -0.004); mean-window probe minus zero-shot scan +0.231 (0.206 to 0.260).
 
@@ -111,7 +121,7 @@ Whole-image column: all 2,285 images, bootstrap over patients.
 
 | Setting | Patients | Windows/image | AUROC (95% CI) | Primary on same patients | Difference (95% CI) | Mean P | Spec. at 0.5 |
 |---|---|---|---|---|---|---|---|
-| Pixel size 0.040 mm (300 px windows) | 300 | 8 | 0.751 (0.695 to 0.804) | 0.708 | +0.043 (-0.028 to 0.108) | 0.561 | 0.617 |
+| Pixel size 0.040 mm (300 px windows) | 1295 | 8 | 0.743 (0.716 to 0.769) | 0.725 | +0.018 (-0.016 to 0.053) | 0.544 | 0.662 |
 | Pixel size 0.070 mm (171 px) | 150 | 40 | 0.665 (0.575 to 0.752) | 0.755 | -0.090 (-0.186 to 0.004) | 0.825 | 0.081 |
 | ImageNet normalisation (model card) | 150 | 15 | 0.771 (0.694 to 0.839) | 0.755 | +0.016 (-0.005 to 0.038) | 0.668 | 0.452 |
 
@@ -132,6 +142,8 @@ PAI-fine-tuned minus ImageNet-only: +0.024 (0.004 to 0.044).
 | healthy | 114 | 46 | 389 | 48 | 3 |
 | lesion | 65 | 21 | 450 | 92 | 67 |
 
+Confidence intervals for the recalibrated and probe rows resample fixed out-of-fold predictions, so they leave out
+refitting variability and are somewhat too narrow.
 
 ## Reproduce
 
@@ -141,7 +153,9 @@ python scripts/download_lesion_dataset.py --out data/lesion
 paiscan weights
 bash experiments/run_all_extract.sh data/lesion     # cache model outputs (about 2-3 h on 2 CPU cores)
 python experiments/analyse.py                       # results/*.json, docs/figures, docs/results_tables.md
-python experiments/controls.py                      # results/probe_controls.json
+python experiments/controls.py                      # results/probe_controls.json (post-hoc probe control)
+python experiments/preproc_check.py                 # results/preprocessing_check.json
+python experiments/tables.py                        # docs/results_tables.md
 python -m pytest -q
 ```
 
@@ -154,7 +168,10 @@ Every number in this README and in the technical note is read from `results/*.js
 - **Pixel size unknown.** The dataset does not publish mm/pixel; 0.052 mm was assumed before looking at results and
   varied in sensitivity analyses.
 - **Window scanning is not apex localisation.** Windows may contain no apex, several apices, crowns or restorations;
-  the models were not trained for that. Taking the maximum over 15 windows also inflates false positives.
+  the models were not trained for that. Taking the maximum over many windows inflates scores and false positives
+  (multiple comparisons); recalibrate locally before using any threshold.
+- **Input formats.** 8-bit grayscale is divided by 255 as in training; 16-bit and float images are min-max scaled
+  (no fixed white level), so export 8-bit images for comparable scores.
 - **One external source.** One clinic, one labelling protocol; results may not carry over to other clinics.
 - **Linear probes are fitted on this dataset** (cross-validated by patient). They show what the frozen features can
   separate here, not a ready-to-use classifier; dataset-specific shortcuts cannot be excluded (see controls).

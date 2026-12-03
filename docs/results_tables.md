@@ -8,9 +8,9 @@
 | Whole image resized, ensemble | 0.623 (0.593 to 0.655) | 0.295 | 0.214 | 1.20 / 0.26 | 0.330 | 0.319 | 0.863 |
 | Window scan + Platt recalibration | 0.724 (0.696 to 0.749) | 0.212 | 0.040 | 0.00 / 0.99 | 0.536 | 0.646 | 0.705 |
 | Window scan + isotonic recalibration | 0.716 (0.687 to 0.743) | 0.211 | 0.030 | 0.00 / 0.54 | 0.536 | 0.712 | 0.643 |
-| Linear probe, whole-image features | 0.920 (0.906 to 0.934) | 0.112 | 0.026 | 0.01 / 0.80 | 0.536 | 0.845 | 0.842 |
-| Linear probe, top-window features | 0.867 (0.847 to 0.886) | 0.151 | 0.066 | 0.02 / 0.65 | 0.535 | 0.790 | 0.790 |
-| Linear probe, mean window features | 0.956 (0.945 to 0.966) | 0.081 | 0.025 | 0.07 / 0.85 | 0.532 | 0.891 | 0.890 |
+| Linear probe, whole-image features (3 models concatenated) | 0.920 (0.906 to 0.934) | 0.112 | 0.026 | 0.01 / 0.80 | 0.536 | 0.845 | 0.842 |
+| Linear probe, top-window features (3 models) | 0.867 (0.847 to 0.886) | 0.151 | 0.066 | 0.02 / 0.65 | 0.535 | 0.790 | 0.790 |
+| Linear probe, mean window features (3 models) | 0.956 (0.945 to 0.966) | 0.081 | 0.025 | 0.07 / 0.85 | 0.532 | 0.891 | 0.890 |
 
 Paired differences (patient bootstrap, 2,000 resamples): scan minus whole image +0.102 (0.059 to 0.144); ensemble minus resnet50 -0.027 (-0.051 to -0.004); mean-window probe minus zero-shot scan +0.231 (0.206 to 0.260).
 
@@ -29,7 +29,7 @@ Whole-image column: all 2,285 images, bootstrap over patients.
 
 | Setting | Patients | Windows/image | AUROC (95% CI) | Primary on same patients | Difference (95% CI) | Mean P | Spec. at 0.5 |
 |---|---|---|---|---|---|---|---|
-| Pixel size 0.040 mm (300 px windows) | 300 | 8 | 0.751 (0.695 to 0.804) | 0.708 | +0.043 (-0.028 to 0.108) | 0.561 | 0.617 |
+| Pixel size 0.040 mm (300 px windows) | 1295 | 8 | 0.743 (0.716 to 0.769) | 0.725 | +0.018 (-0.016 to 0.053) | 0.544 | 0.662 |
 | Pixel size 0.070 mm (171 px) | 150 | 40 | 0.665 (0.575 to 0.752) | 0.755 | -0.090 (-0.186 to 0.004) | 0.825 | 0.081 |
 | ImageNet normalisation (model card) | 150 | 15 | 0.771 (0.694 to 0.839) | 0.755 | +0.016 (-0.005 to 0.038) | 0.668 | 0.452 |
 

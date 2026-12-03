@@ -1,0 +1,9 @@
+{
+  "n_images": 60,
+  "max_abs_input_difference": 0.1435779333114624,
+  "image_score_mean_abs_difference": 0.010306002757267832,
+  "image_score_max_abs_difference": 0.043942229298408964,
+  "image_score_pearson_r": 0.9975388390476129,
+  "auroc_paiscan": 0.8145454545454545,
+  "auroc_torchvision_reference": 0.8072727272727271
+}

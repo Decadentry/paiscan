@@ -57,9 +57,9 @@ def main() -> None:
     out.append(row("Whole image resized, ensemble", p["whole_same_images"]))
     out.append(row("Window scan + Platt recalibration", a["recal_platt"]))
     out.append(row("Window scan + isotonic recalibration", a["recal_isotonic"]))
-    out.append(row("Linear probe, whole-image features", a["probe_whole_image_features"]))
-    out.append(row("Linear probe, top-window features", a["probe_top_window_features"]))
-    out.append(row("Linear probe, mean window features", a["probe_mean_window_features"]))
+    out.append(row("Linear probe, whole-image features (3 models concatenated)", a["probe_whole_image_features"]))
+    out.append(row("Linear probe, top-window features (3 models)", a["probe_top_window_features"]))
+    out.append(row("Linear probe, mean window features (3 models)", a["probe_mean_window_features"]))
     d = p["delta_scan_minus_whole"]
     e = p["delta_ensemble_minus_best_single"]
     out.append(

@@ -5,6 +5,16 @@
   "n_lesion_images": 1192,
   "n_healthy_images": 1093,
   "patients_in_both_classes": 114,
+  "image_width_by_label": {
+    "690": {
+      "healthy": 1044,
+      "lesion": 1127
+    },
+    "692": {
+      "healthy": 49,
+      "lesion": 65
+    }
+  },
   "primary_n_patients": 1295,
   "primary_n_lesion": 695,
   "windows_per_image": [

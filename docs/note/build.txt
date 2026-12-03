@@ -1,12 +1,37 @@
 Rc files read:
   /etc/LatexMk
 Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
-No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'bibtex technical_note'...
+Rule 'bibtex technical_note':  Reasons for rerun
+Changed files or newly in use/created:
+  ./refs.bib
+Category 'changed_user':
+  ./refs.bib
+
+------------
+Run number 1 of rule 'bibtex technical_note'
+------------
+------------
+Running 'bibtex  "technical_note.aux"'
+------------
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+The top-level auxiliary file: technical_note.aux
+I found no \citation commands---while reading file technical_note.aux
+I found no \bibdata command---while reading file technical_note.aux
+I found no \bibstyle command---while reading file technical_note.aux
+(There were 3 error messages)
+Latexmk: Some rule(s) failed, but user file(s) changed so keep trying
+ Reasons for rerun
+Category 'changed_user':
+  technical_note.tex
+Category 'rules_to_apply':
+  pdflatex
+
 Latexmk: applying rule 'pdflatex'...
 Rule 'pdflatex':  Reasons for rerun
 Category 'other':
   Rerun of 'pdflatex' forced or previously required:
-    Reason or flag: 'Initial setup'
+    Reason or flag: 'Changed user file'
 
 ------------
 Run number 1 of rule 'pdflatex'
@@ -84,6 +109,7 @@ For additional information on amsmath, use the `?' option.
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 (/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty)
 (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./technical_note.out) (./technical_note.out)
 (/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
 (/usr/share/texmf/tex/latex/lm/omllmm.fd)
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd)
@@ -93,100 +119,113 @@ LaTeX Warning: Citation `Torgersen2026OpenweightDeep' on page 1 undefined on in
 put line 17.
 
 
+LaTeX Warning: Citation `Torgersen2025Weights' on page 1 undefined on input lin
+e 17.
+
+
 LaTeX Warning: Citation `Orstavik1986PAI' on page 1 undefined on input line 17.
 
 
 (/usr/share/texmf/tex/latex/lm/t1lmtt.fd)
 
-LaTeX Warning: Citation `Can2025ExplainableCnnradiomics' on page 1 undefined on
- input line 22.
+LaTeX Warning: Citation `Can2026LesionDataset' on page 1 undefined on input lin
+e 22.
 
 
-LaTeX Warning: Citation `Orstavik1986PAI' on page 1 undefined on input line 33.
+LaTeX Warning: Citation `Orstavik1986PAI' on page 1 undefined on input line 32.
 
 
 
 LaTeX Warning: Citation `He2016DeepResidual' on page 1 undefined on input line 
-35.
+34.
 
 
 LaTeX Warning: Citation `Tan2019EfficientnetRethinking' on page 1 undefined on 
-input line 35.
+input line 34.
 
 
 LaTeX Warning: Citation `Liu2022Convnet2020s' on page 1 undefined on input line
- 36.
+ 35.
 
 
 LaTeX Warning: Citation `Torgersen2026OpenweightDeep' on page 1 undefined on in
-put line 38.
+put line 37.
+
+
+LaTeX Warning: Citation `Torgersen2025Weights' on page 1 undefined on input lin
+e 38.
 
 
 LaTeX Warning: Citation `Zech2018VariableGeneralization' on page 1 undefined on
- input line 40.
+ input line 39.
 
 
 LaTeX Warning: Citation `VanCalster2019Calibration' on page 1 undefined on inpu
-t line 41.
+t line 40.
 
 
 LaTeX Warning: Citation `Ekert2019DeepLearning' on page 1 undefined on input li
-ne 42.
+ne 41.
 
 
 LaTeX Warning: Citation `Schwendicke2021ArtificialIntelligence' on page 1 undef
-ined on input line 43.
+ined on input line 42.
 
 
 LaTeX Warning: Citation `Collins2024TripodaiStatement' on page 1 undefined on i
-nput line 43.
+nput line 42.
 
 
 LaTeX Warning: Citation `Ilse2018AttentionbasedDeep' on page 1 undefined on inp
-ut line 45.
+ut line 44.
+
+
+LaTeX Warning: Citation `Can2026LesionDataset' on page 1 undefined on input lin
+e 61.
 
 
 LaTeX Warning: Citation `Can2025ExplainableCnnradiomics' on page 1 undefined on
- input line 57.
+ input line 62.
 
 
 LaTeX Warning: Citation `Can2024CvapoolUsing' on page 1 undefined on input line
- 57.
+ 62.
 
 
 LaTeX Warning: Citation `VanCalster2019Calibration' on page 1 undefined on inpu
-t line 64.
+t line 71.
 
 
 LaTeX Warning: Citation `Niculescumizil2005PredictingGood' on page 1 undefined 
-on input line 67.
+on input line 74.
 
 
 LaTeX Warning: Citation `Kornblith2019DoBetter' on page 1 undefined on input li
-ne 68.
+ne 75.
 
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/en
 c/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
 
-LaTeX Warning: Reference `tab:main' on page 2 undefined on input line 75.
+LaTeX Warning: Reference `tab:main' on page 2 undefined on input line 85.
 
 
-LaTeX Warning: Reference `fig:roc' on page 2 undefined on input line 75.
+LaTeX Warning: Reference `fig:roc' on page 2 undefined on input line 85.
 
-No file technical_note.bbl.
+
+LaTeX Warning: Reference `tab:sens' on page 2 undefined on input line 89.
+
+
+LaTeX Warning: Citation `Can2025ExplainableCnnradiomics' on page 2 undefined on
+ input line 141.
+
 [2{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/en
-c/dvips/lm/lm-rm.enc}] [3 <../figures/roc_calibration.png>]
-(./technical_note.aux)
+c/dvips/lm/lm-rm.enc}] (./technical_note.bbl) [3 <../figures/roc_calibration.pn
+g>] (./technical_note.aux)
 
 LaTeX Warning: There were undefined references.
 
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `technical_note.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
 
  )</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></us
@@ -196,26 +235,26 @@ blic/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share
 lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/f
 onts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.p
 fb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb>
-Output written on technical_note.pdf (3 pages, 361255 bytes).
+Output written on technical_note.pdf (3 pages, 364034 bytes).
 Transcript written on technical_note.log.
-Latexmk: Missing bbl file 'technical_note.bbl' in following:
- No file technical_note.bbl.
 Latexmk: Getting log file 'technical_note.log'
 Latexmk: Examining 'technical_note.fls'
 Latexmk: Examining 'technical_note.log'
-Latexmk: References changed.
+Latexmk: Found input bbl file 'technical_note.bbl'
+Latexmk: Found input bbl file 'technical_note.bbl'
+Latexmk: Found input bbl file 'technical_note.bbl'
+Latexmk: Found input bbl file 'technical_note.bbl'
 Latexmk: References changed.
 Latexmk: Log file says output to 'technical_note.pdf'
 Latexmk: Found bibliography file(s):
   ./refs.bib
 Latexmk: applying rule 'bibtex technical_note'...
 Rule 'bibtex technical_note':  Reasons for rerun
-Category 'other':
-  Rerun of 'bibtex technical_note' forced or previously required:
-    Reason or flag: 'Initial set up of rule'
+Changed files or newly in use/created:
+  technical_note.aux
 
 ------------
-Run number 1 of rule 'bibtex technical_note'
+Run number 2 of rule 'bibtex technical_note'
 ------------
 ------------
 Running 'bibtex  "technical_note.aux"'
@@ -229,7 +268,6 @@ Rule 'pdflatex':  Reasons for rerun
 Changed files or newly in use/created:
   technical_note.aux
   technical_note.bbl
-  technical_note.out
 
 ------------
 Run number 2 of rule 'pdflatex'
@@ -317,83 +355,99 @@ LaTeX Warning: Citation `Torgersen2026OpenweightDeep' on page 1 undefined on in
 put line 17.
 
 
+LaTeX Warning: Citation `Torgersen2025Weights' on page 1 undefined on input lin
+e 17.
+
+
 LaTeX Warning: Citation `Orstavik1986PAI' on page 1 undefined on input line 17.
 
 
 (/usr/share/texmf/tex/latex/lm/t1lmtt.fd)
 
-LaTeX Warning: Citation `Can2025ExplainableCnnradiomics' on page 1 undefined on
- input line 22.
+LaTeX Warning: Citation `Can2026LesionDataset' on page 1 undefined on input lin
+e 22.
 
 
-LaTeX Warning: Citation `Orstavik1986PAI' on page 1 undefined on input line 33.
+LaTeX Warning: Citation `Orstavik1986PAI' on page 1 undefined on input line 32.
 
 
 
 LaTeX Warning: Citation `He2016DeepResidual' on page 1 undefined on input line 
-35.
+34.
 
 
 LaTeX Warning: Citation `Tan2019EfficientnetRethinking' on page 1 undefined on 
-input line 35.
+input line 34.
 
 
 LaTeX Warning: Citation `Liu2022Convnet2020s' on page 1 undefined on input line
- 36.
+ 35.
 
 
 LaTeX Warning: Citation `Torgersen2026OpenweightDeep' on page 1 undefined on in
-put line 38.
+put line 37.
+
+
+LaTeX Warning: Citation `Torgersen2025Weights' on page 1 undefined on input lin
+e 38.
 
 
 LaTeX Warning: Citation `Zech2018VariableGeneralization' on page 1 undefined on
- input line 40.
+ input line 39.
 
 
 LaTeX Warning: Citation `VanCalster2019Calibration' on page 1 undefined on inpu
-t line 41.
+t line 40.
 
 
 LaTeX Warning: Citation `Ekert2019DeepLearning' on page 1 undefined on input li
-ne 42.
+ne 41.
 
 
 LaTeX Warning: Citation `Schwendicke2021ArtificialIntelligence' on page 1 undef
-ined on input line 43.
+ined on input line 42.
 
 
 LaTeX Warning: Citation `Collins2024TripodaiStatement' on page 1 undefined on i
-nput line 43.
+nput line 42.
 
 
 LaTeX Warning: Citation `Ilse2018AttentionbasedDeep' on page 1 undefined on inp
-ut line 45.
+ut line 44.
+
+
+LaTeX Warning: Citation `Can2026LesionDataset' on page 1 undefined on input lin
+e 61.
 
 
 LaTeX Warning: Citation `Can2025ExplainableCnnradiomics' on page 1 undefined on
- input line 57.
+ input line 62.
 
 
 LaTeX Warning: Citation `Can2024CvapoolUsing' on page 1 undefined on input line
- 57.
+ 62.
 
 
 LaTeX Warning: Citation `VanCalster2019Calibration' on page 1 undefined on inpu
-t line 64.
+t line 71.
 
 
 LaTeX Warning: Citation `Niculescumizil2005PredictingGood' on page 1 undefined 
-on input line 67.
+on input line 74.
 
 
 LaTeX Warning: Citation `Kornblith2019DoBetter' on page 1 undefined on input li
-ne 68.
+ne 75.
 
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/en
 c/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+
+LaTeX Warning: Citation `Can2025ExplainableCnnradiomics' on page 2 undefined on
+ input line 141.
+
 [2{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/en
-c/dvips/lm/lm-rm.enc} <../figures/roc_calibration.png>] (./technical_note.bbl
-[3]) [4] (./technical_note.aux)
+c/dvips/lm/lm-rm.enc}] (./technical_note.bbl [3 <../figures/roc_calibration.png
+>]) [4] (./technical_note.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -409,11 +463,13 @@ lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/f
 onts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.p
 fb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/t
 ype1/public/lm/lmtt9.pfb>
-Output written on technical_note.pdf (4 pages, 389603 bytes).
+Output written on technical_note.pdf (4 pages, 392161 bytes).
 Transcript written on technical_note.log.
 Latexmk: Getting log file 'technical_note.log'
 Latexmk: Examining 'technical_note.fls'
 Latexmk: Examining 'technical_note.log'
+Latexmk: Found input bbl file 'technical_note.bbl'
+Latexmk: Found input bbl file 'technical_note.bbl'
 Latexmk: Found input bbl file 'technical_note.bbl'
 Latexmk: Found input bbl file 'technical_note.bbl'
 Latexmk: References changed.
@@ -426,7 +482,7 @@ Changed files or newly in use/created:
   technical_note.aux
 
 ------------
-Run number 2 of rule 'bibtex technical_note'
+Run number 3 of rule 'bibtex technical_note'
 ------------
 ------------
 Running 'bibtex  "technical_note.aux"'
@@ -524,25 +580,22 @@ For additional information on amsmath, use the `?' option.
 (/usr/share/texmf/tex/latex/lm/t1lmtt.fd) [1{/var/lib/texmf/fonts/map/pdftex/up
 dmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texm
 f/fonts/enc/dvips/lm/lm-mathsy.enc}] [2{/usr/share/texmf/fonts/enc/dvips/lm/lm-
-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <../figures/roc_cali
-bration.png>] (./technical_note.bbl [3]) [4] (./technical_note.aux) )</usr/shar
-e/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/l
-m/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texm
-f/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr1
-0.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts
-/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></u
-sr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/p
-ublic/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/sha
-re/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/
-lm/lmtt9.pfb>
-Output written on technical_note.pdf (4 pages, 390238 bytes).
+mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}]
+(./technical_note.bbl [3 <../figures/roc_calibration.png>]) [4]
+(./technical_note.aux) )</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></us
+r/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/pu
+blic/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/shar
+e/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm
+/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/
+fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/t
+ype1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></u
+sr/share/texmf/fonts/type1/public/lm/lmtt9.pfb>
+Output written on technical_note.pdf (4 pages, 393083 bytes).
 Transcript written on technical_note.log.
 Latexmk: Getting log file 'technical_note.log'
 Latexmk: Examining 'technical_note.fls'
 Latexmk: Examining 'technical_note.log'
-Latexmk: Found input bbl file 'technical_note.bbl'
-Latexmk: Found input bbl file 'technical_note.bbl'
-Latexmk: Found input bbl file 'technical_note.bbl'
 Latexmk: Found input bbl file 'technical_note.bbl'
 Latexmk: Log file says output to 'technical_note.pdf'
 Latexmk: Found bibliography file(s):
