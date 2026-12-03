@@ -1,7 +1,7 @@
 # paiscan
 
 [![tests](https://github.com/Decadentry/paiscan/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/paiscan/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/@@DOI@@.svg)](https://doi.org/@@DOI@@)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24800980.svg)](https://doi.org/10.5281/zenodo.24800980)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10-3.12](https://img.shields.io/badge/python-3.10--3.12-blue.svg)](pyproject.toml)
 
@@ -184,7 +184,13 @@ and planning local validation studies. Not for clinical use, triage or any patie
 
 ## How to cite
 
-Please cite this software (see [CITATION.cff](CITATION.cff)) and also:
+Please cite this software (see [CITATION.cff](CITATION.cff)):
+
+- Boustani Hezarani H. paiscan: external validation of open-weight periapical index models on whole periapical
+  radiographs (v1.0.0). Zenodo 2026. doi:[10.5281/zenodo.24800981](https://doi.org/10.5281/zenodo.24800981)
+  (all versions: [10.5281/zenodo.24800980](https://doi.org/10.5281/zenodo.24800980))
+
+and also:
 
 - Torgersen G, Winsnes K, Handal T, Diep MT, Ørstavik D, Sunde PT. Open-Weight Deep Learning for Periapical Index
   Scoring: Training and Comparison of Convolutional Neural Network Models Based on Three Distinct Architectures and
@@ -193,7 +199,10 @@ Please cite this software (see [CITATION.cff](CITATION.cff)) and also:
 - Can Z. Lesion_Dataset: Periapical Radiographs for Lesion Classification. Zenodo 2026. doi:10.5281/zenodo.18824283
   (CC BY 4.0)
 
-@@TECHNOTE@@
+## Technical note
+
+A 4-page technical note (methods, results, limitations) is in [docs/technical_note.pdf](docs/technical_note.pdf)
+and on Zenodo: doi:[10.5281/zenodo.24801018](https://doi.org/10.5281/zenodo.24801018).
 
 ## Acknowledgements
 

@@ -2,6 +2,14 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it. Please also cite the PAI-meets-AI study and weights, and the Lesion_Dataset."
 title: "paiscan: external validation of open-weight periapical index models on whole periapical radiographs"
 version: 1.0.0
+doi: "10.5281/zenodo.24800981"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24800981"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24800980"
+    description: "All versions (concept DOI)"
 date-released: 2026-12-03
 license: MIT
 repository-code: "https://github.com/Decadentry/paiscan"
