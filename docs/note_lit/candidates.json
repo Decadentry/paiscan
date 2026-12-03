@@ -1,0 +1,17 @@
+[
+{"title":"Open-Weight Deep Learning for Periapical Index Scoring: Training and Comparison of Convolutional Neural Network Models Based on Three Distinct Architectures and an Ensemble Approach","year":2026,"section":"Background","reason":"source paper","search_type":"targeted"},
+{"title":"The periapical index: a scoring system for radiographic assessment of apical periodontitis","year":1986,"section":"Background","reason":"PAI definition","search_type":"targeted"},
+{"title":"Deep Learning for the Radiographic Detection of Apical Lesions","year":2019,"section":"Background","reason":"prior apical lesion DL","search_type":"targeted"},
+{"title":"Explainable CNN-Radiomics Fusion and Ensemble Learning for Multimodal Lesion Classification in Dental Radiographs","year":2025,"section":"Methods","reason":"dataset publication","search_type":"targeted"},
+{"title":"CVApool: using null-space of CNN weights for the tooth disease classification","year":2024,"section":"Methods","reason":"dataset publication","search_type":"targeted"},
+{"title":"Calibration: the Achilles heel of predictive analytics","year":2019,"section":"Methods","reason":"calibration","search_type":"targeted"},
+{"title":"TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods","year":2024,"section":"Methods","reason":"reporting","search_type":"targeted"},
+{"title":"Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study","year":2018,"section":"Background","reason":"external validation failure","search_type":"targeted"},
+{"title":"Artificial intelligence in dental research: Checklist for authors, reviewers, readers","year":2021,"section":"Background","reason":"dental AI reporting","search_type":"targeted"},
+{"title":"Deep Residual Learning for Image Recognition","year":2016,"section":"Methods","reason":"ResNet","search_type":"targeted"},
+{"title":"EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks","year":2019,"section":"Methods","reason":"EfficientNet","search_type":"targeted"},
+{"title":"A ConvNet for the 2020s","year":2022,"section":"Methods","reason":"ConvNeXt","search_type":"targeted"},
+{"title":"Predicting good probabilities with supervised learning","year":2005,"section":"Methods","reason":"Platt/isotonic","search_type":"targeted"},
+{"title":"Do Better ImageNet Models Transfer Better?","year":2019,"section":"Methods","reason":"linear probe","search_type":"targeted"},
+{"title":"Attention-based Deep Multiple Instance Learning","year":2018,"section":"Methods","reason":"window aggregation as MIL","search_type":"targeted"}
+]

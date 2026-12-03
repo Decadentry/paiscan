@@ -1,0 +1,127 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,hyperref,xcolor,amsmath}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\setlength{\parskip}{3pt}
+\newcommand{\swdoi}{(DOI assigned at release)}
+\title{\textbf{paiscan}: external validation of open-weight periapical index\\
+models on whole periapical radiographs\\[4pt]\large Technical note, version 1.0.0}
+\author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{3 December 2026}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+\noindent Torgersen et al.\ released MIT-licensed weights of three convolutional networks that score the Periapical
+Index (PAI) on 12$\times$12~mm apex-centred clips~\cite{Torgersen2026OpenweightDeep,Orstavik1986PAI}. Their
+evaluation used clips from the same source. We release \texttt{paiscan}, a tested, CPU-only Python package that
+loads these weights safely, applies them to whole periapical radiographs by scanning 12~mm windows, and evaluates
+them on independent data with patient-level bootstrap, calibration, cross-validated recalibration and
+frozen-feature probes. On the public Lesion\_Dataset (Ankara; 1,295 patients, one radiograph each, 54\% with a
+periapical lesion)~\cite{Can2025ExplainableCnnradiomics}, the pre-specified ensemble reached AUROC 0.725
+(95\% CI 0.697--0.751), 0.102 above resizing the whole radiograph, but was miscalibrated (mean predicted risk
+0.667 vs prevalence 0.537; specificity 0.387 at the paper's cut-off). Platt recalibration fixed
+calibration (ECE 0.134 $\to$ 0.040) but not discrimination. ResNet50 alone discriminated better than the
+ensemble. A linear probe on frozen features reached AUROC 0.956, but ImageNet-only features came close
+(0.896 vs 0.920 for the same architecture), so most of that separability is not PAI-specific. Research and
+education use only; not a medical device.
+\end{abstract}
+
+
+\section{Background}
+The Periapical Index scores apical periodontitis on radiographs from 1 (normal) to 5 (severe)~\cite{Orstavik1986PAI}.
+Torgersen et al.\ annotated 17,549 apex-centred clips (12$\times$12~mm) from intraoral radiographs in Oslo,
+fine-tuned ResNet50~\cite{He2016DeepResidual}, EfficientNet-B3~\cite{Tan2019EfficientnetRethinking} and
+ConvNeXt-Tiny~\cite{Liu2022Convnet2020s}, and combined them by equal-weight soft voting. On a balanced internal test
+set of 200 clips the ensemble reached QWK 0.79 (single models 0.70--0.77) and, for PAI 1--2 vs 3--5, sensitivity
+83\% and specificity 90\%~\cite{Torgersen2026OpenweightDeep}. Unusually, the weights are public under the MIT
+licence, which makes independent external validation possible. External validation matters because imaging models
+often lose accuracy at new sites~\cite{Zech2018VariableGeneralization} and because miscalibrated risks mislead
+users even when discrimination holds~\cite{VanCalster2019Calibration}; earlier apical-lesion detectors were also
+evaluated mostly on their own data~\cite{Ekert2019DeepLearning}. Dental AI checklists and TRIPOD+AI ask for
+exactly this kind of evaluation~\cite{Schwendicke2021ArtificialIntelligence,Collins2024TripodaiStatement}.
+A practical obstacle is that public periapical datasets label whole radiographs, not apices. \texttt{paiscan}
+therefore adds a window-scanning step, in the spirit of multiple-instance learning~\cite{Ilse2018AttentionbasedDeep},
+and reports how much it, recalibration and the frozen features contribute.
+
+\section{Methods}
+\textbf{Software.} Python package and CLI (\texttt{weights}, \texttt{grid}, \texttt{scan}, \texttt{evaluate}),
+CPU only, 34 unit tests on Python 3.10--3.12 (no weights or data needed). Weights are fetched from the authors'
+Hugging Face repository at a pinned revision, checked against SHA-256 digests and loaded with
+\texttt{weights\_only=True} (no arbitrary unpickling). Preprocessing follows the authors' training code: grayscale
+replicated to three channels, bilinear resize (224 or 300 pixels), normalisation with mean 0.378 and SD 0.167.
+\textbf{Window scanning.} Square windows covering 12~mm at an assumed pixel size slide over the radiograph with 50\%
+overlap (last row and column flush with the border). For each window, P(PAI$\geq$3) is the sum of the class
+probabilities for PAI 3--5 (the paper's dichotomy); the image score aggregates windows by maximum (primary),
+mean of the top two, mean, or noisy-OR. \textbf{Data.} Lesion\_Dataset~\cite{Can2025ExplainableCnnradiomics,Can2024CvapoolUsing}
+(Zenodo, CC~BY~4.0): 2,285 grayscale periapical radiographs (690 or 692$\times$440 pixels) of 1,295 patients from
+one clinic in Ankara, labelled healthy root (1,093) or periapical lesion (1,192) by expert visual assessment; 114
+patients have images in both classes. The pixel size is not published; 690 pixels across a size-2 sensor of about
+36~mm gives about 0.052~mm, so windows were 231 pixels (15 per image). \textbf{Pre-specified primary analysis.}
+One random image per patient (seed 0; 1,295 patients, 695 lesions), ensemble, maximum aggregation, threshold 0.5.
+\textbf{Metrics.} AUROC with 95\% percentile bootstrap CIs (2,000 resamples of patients), Brier score, expected
+calibration error (ECE, 10 bins), calibration intercept (slope fixed at 1) and slope~\cite{VanCalster2019Calibration},
+sensitivity and specificity; paired differences by bootstrap on the same patients.
+\textbf{Adaptation.} With 5-fold stratified patient-grouped cross-validation: Platt and isotonic
+recalibration~\cite{Niculescumizil2005PredictingGood} of the image score, and L2 logistic regression ($C=0.01$) on
+standardised frozen features (linear probe~\cite{Kornblith2019DoBetter}) from the whole image, the top window, or the
+mean over windows (three models concatenated). \textbf{Sensitivity and controls.} Pixel size 0.040~mm (300
+patients) and 0.070~mm, and model-card ImageNet normalisation (150 patients each, reduced from 300 for compute time
+before results were seen); whole-radiograph resizing on all 2,285 images. A post-hoc control compared probes on
+PAI-fine-tuned and ImageNet-only ResNet50 whole-image features and on 34 intensity statistics.
+
+\section{Results}
+Table~\ref{tab:main} and Figure~\ref{fig:roc} summarise the main results. Window scanning raised the ensemble's
+AUROC from 0.623 (whole radiograph resized) to 0.725 (paired difference $+0.102$, 95\% CI 0.059 to 0.144). Scores
+were too high: mean predicted risk 0.667 against a prevalence of 0.537 (calibration intercept $-0.71$, slope 0.66),
+so at the paper's cut-off specificity was 0.387 with sensitivity 0.866. At the highest-scoring window, the
+ensemble's most likely class was PAI~3 for 389 of 600 healthy and 450 of 695 lesion radiographs. Platt scaling
+reduced ECE from 0.134 to 0.040 at unchanged AUROC (0.724). ResNet50 alone discriminated better than the ensemble
+(0.752; difference $-0.027$, $-0.051$ to $-0.004$); EfficientNet-B3 reached 0.696 and ConvNeXt-Tiny 0.638.
+Top-two and noisy-OR aggregation gave 0.735 and 0.733, the mean 0.707. A linear probe on mean window features
+reached 0.956 (0.945 to 0.966). The control showed that most of this separability does not depend on PAI training:
+on whole-image ResNet50 features the probe reached 0.920 with the released weights and 0.896 with ImageNet-only
+weights (difference $+0.024$, 0.004 to 0.044); intensity statistics gave 0.620. Larger windows (0.040~mm) gave
+0.751 versus 0.708 for the primary setting on the same 300 patients (difference $+0.043$, $-0.028$ to 0.108) with
+specificity 0.617; smaller windows (0.070~mm, 40 per image) gave 0.665 versus 0.755 and specificity 0.081. ImageNet
+normalisation gave 0.771 versus 0.755 ($+0.016$, $-0.005$ to 0.038).
+
+\begin{table}[t]\centering\small
+\caption{External performance on 1,295 patients (one radiograph each; prevalence 0.537). Adapted rows use 5-fold
+patient-grouped cross-validation. Sensitivity and specificity at probability 0.5.}\label{tab:main}
+\begin{tabular}{lcccccc}\toprule
+Setting & AUROC (95\% CI) & Brier & ECE & Mean P & Sens. & Spec.\\\midrule
+Whole radiograph, ensemble & 0.623 (0.593--0.655) & 0.295 & 0.214 & 0.330 & 0.319 & 0.863\\
+Window scan, ensemble (primary) & 0.725 (0.697--0.751) & 0.230 & 0.134 & 0.667 & 0.866 & 0.387\\
+Window scan, ResNet50 only & 0.752 (0.725--0.778) & & & & & \\
+Window scan + Platt & 0.724 (0.696--0.749) & 0.212 & 0.040 & 0.536 & 0.646 & 0.705\\
+Probe, whole-image features & 0.920 (0.906--0.934) & 0.112 & 0.026 & 0.536 & 0.845 & 0.842\\
+Probe, mean window features & 0.956 (0.945--0.966) & 0.081 & 0.025 & 0.532 & 0.891 & 0.890\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\linewidth]{../figures/roc_calibration.png}
+\caption{Left: ROC curves (AUROC in legend). Right: calibration of the raw window-scan score and after
+cross-validated Platt scaling (bins with at least 10 patients).}\label{fig:roc}
+\end{figure}
+
+\section{Discussion and limitations}
+The released models carry real signal to radiographs from another country, clinic and labelling protocol, but only
+after a step their training did not include (finding the apex), and their probabilities need local recalibration
+before any threshold is meaningful. The ensemble's advantage on the source data did not transfer. The very high
+probe accuracy should not be read as evidence of PAI knowledge: generic ImageNet features came close, and
+dataset-specific cues cannot be excluded. Limitations: the reference standard (image-level lesion yes/no) differs
+from PAI on one apex; pixel size was assumed; windows are not apices and the maximum over many windows inflates
+false positives; one external source without device or patient information. Comparison with the paper is therefore
+of transfer, not reproduction. \textbf{Use.} Research and education only; not a medical device.
+
+\section*{Availability}
+Code (MIT): \url{https://github.com/Decadentry/paiscan}, archived at \swdoi. Weights (MIT, Torgersen et al.) and data
+(CC~BY~4.0, Can) are downloaded by script and not redistributed. All numbers come from \texttt{results/*.json}.
+\texttt{paiscan} is independent of, and not endorsed by, the original authors.
+
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

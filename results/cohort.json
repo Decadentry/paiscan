@@ -1,0 +1,13 @@
+{
+  "dataset": "Lesion_Dataset (Can 2026, doi:10.5281/zenodo.18824283, CC BY 4.0)",
+  "n_images": 2285,
+  "n_patients": 1295,
+  "n_lesion_images": 1192,
+  "n_healthy_images": 1093,
+  "patients_in_both_classes": 114,
+  "primary_n_patients": 1295,
+  "primary_n_lesion": 695,
+  "windows_per_image": [
+    15
+  ]
+}

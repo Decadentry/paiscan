@@ -1,0 +1,15 @@
+{
+  "title": "paiscan: external validation of open-weight periapical index models on whole periapical radiographs",
+  "description": "Open, tested, CPU-only Python package and CLI that downloads the MIT-licensed PAI-meets-AI weights (ResNet50, EfficientNet-B3, ConvNeXt-Tiny; Torgersen et al., Int Endod J 2026) at a pinned revision with SHA-256 checks and safe loading, applies them to whole periapical radiographs by scanning 12 mm windows and aggregating window-level P(PAI >= 3), and evaluates them on independent data with patient-clustered bootstrap CIs, calibration, patient-grouped cross-validated recalibration and frozen-feature linear probes. Includes a reproducible external evaluation on the public CC BY 4.0 Lesion_Dataset (Can 2026; 2,285 periapical radiographs, 1,295 patients; download script, images not redistributed). Independent implementation; not affiliated with or endorsed by the original authors. Research and education use only; not a medical device.",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Boustani Hezarani, Hossein", "orcid": "0009-0007-8481-0498", "affiliation": "Decadentry"}
+  ],
+  "keywords": ["endodontics", "periapical index", "apical periodontitis", "dental radiography", "deep learning", "external validation", "calibration", "open weights"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.1111/iej.70268", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "10.57967/hf/7112", "relation": "references", "scheme": "doi", "resource_type": "software"},
+    {"identifier": "10.5281/zenodo.18824283", "relation": "references", "scheme": "doi", "resource_type": "dataset"}
+  ]
+}

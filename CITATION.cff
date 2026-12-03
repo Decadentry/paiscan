@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it. Please also cite the PAI-meets-AI study and weights, and the Lesion_Dataset."
+title: "paiscan: external validation of open-weight periapical index models on whole periapical radiographs"
+version: 1.0.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/Decadentry/paiscan"
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+keywords:
+  - endodontics
+  - periapical index
+  - apical periodontitis
+  - dental radiography
+  - deep learning
+  - external validation
+  - calibration
+references:
+  - type: article
+    title: "Open-Weight Deep Learning for Periapical Index Scoring: Training and Comparison of Convolutional Neural Network Models Based on Three Distinct Architectures and an Ensemble Approach"
+    authors:
+      - family-names: "Torgersen"
+        given-names: "Gerald"
+      - family-names: "Winsnes"
+        given-names: "Karianne"
+      - family-names: "Handal"
+        given-names: "Trude"
+      - family-names: "Diep"
+        given-names: "My Tien"
+      - family-names: "Ørstavik"
+        given-names: "Dag"
+      - family-names: "Sunde"
+        given-names: "Pia Titterud"
+    journal: "International Endodontic Journal"
+    year: 2026
+    doi: "10.1111/iej.70268"
+  - type: software
+    title: "PAI-meets-AI: Open-Weight Ensemble for Periapical Index Scoring (model weights)"
+    authors:
+      - family-names: "Torgersen"
+        given-names: "Gerald"
+    publisher:
+      name: "Hugging Face"
+    year: 2025
+    doi: "10.57967/hf/7112"
+    license: MIT
+  - type: data
+    title: "Lesion_Dataset: Periapical Radiographs for Lesion Classification"
+    authors:
+      - family-names: "Can"
+        given-names: "Zuhal"
+    publisher:
+      name: "Zenodo"
+    year: 2026
+    doi: "10.5281/zenodo.18824283"
+    license: CC-BY-4.0
